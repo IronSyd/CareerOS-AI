@@ -1,0 +1,22 @@
+{
+  "name": "careeros-ai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "dev": "corepack pnpm --filter @careeros/web dev",
+    "dev:web": "corepack pnpm --filter @careeros/web dev",
+    "dev:api": "cd apps/api && python -m uv run uvicorn careeros_api.main:app --reload",
+    "build": "corepack pnpm --filter @careeros/shared build && corepack pnpm --filter @careeros/web build",
+    "lint": "corepack pnpm --filter @careeros/shared lint && corepack pnpm --filter @careeros/web lint",
+    "typecheck": "corepack pnpm --filter @careeros/shared typecheck && corepack pnpm --filter @careeros/web typecheck",
+    "test": "corepack pnpm --filter @careeros/shared test && corepack pnpm --filter @careeros/web test",
+    "test:e2e": "corepack pnpm --filter @careeros/web test:e2e",
+    "api:test": "cd apps/api && python -m uv run pytest",
+    "api:lint": "cd apps/api && python -m uv run ruff check src tests"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  }
+}
