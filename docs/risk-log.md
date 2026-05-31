@@ -9,3 +9,4 @@
 | Agentic sourcing exceeds token/cost budgets | Medium | Store per-run budgets, tool-call limits, and usage metrics | Open |
 | Scope expands beyond portfolio v1 | Medium | Keep milestones and issue acceptance criteria focused | Open |
 | Deployment services differ from local Docker parity | Medium | Use vendor-neutral Postgres and S3-compatible contracts | Open |
+| SDLC gates are skipped during agent-assisted work | High | Enforce readiness gates in AGENTS.md, issue templates, PR evidence, and global Codex defaults | Open |

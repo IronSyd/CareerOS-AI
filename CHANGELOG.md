@@ -2,6 +2,10 @@
 
 All notable changes to CareerOS AI are documented here.
 
+## Unreleased
+
+- Added the default Codex SDLC operating standard, repo agent instructions, and hardened issue/PR gates.
+
 ## 0.1.0 - Foundation
 
 - Created the monorepo foundation for the CareerOS AI portfolio product.
