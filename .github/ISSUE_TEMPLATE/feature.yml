@@ -1,20 +1,96 @@
-name: Feature
-description: Track a CareerOS AI feature from requirement to acceptance evidence.
+name: Feature / Change
+description: Track CareerOS AI work from SDLC readiness gate to acceptance evidence.
 title: "[Feature]: "
 labels: []
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Non-trivial work must pass the readiness gate before implementation. "Just implement" does not override missing gates.
+  - type: dropdown
+    id: task_classification
+    attributes:
+      label: Task Classification
+      description: Choose the smallest gate that honestly fits the work.
+      options:
+        - Full SDLC - feature, UI/UX, AI, data, API, schema, security, deployment, cross-module, or portfolio-facing work
+        - Light Gate - tiny low-risk docs, config, simple test, or isolated bug fix
+    validations:
+      required: true
   - type: textarea
     id: goal
     attributes:
       label: Goal
-      description: What user or SDLC outcome should this feature achieve?
+      description: What user, stakeholder, or SDLC outcome should this achieve?
+      placeholder: "As a ..., I need ..., so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is included in this change?
+      placeholder: |
+        - In scope:
+        - Target environment:
+        - Stakeholder/user:
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of Scope
+      description: What must not be changed or delivered in this issue?
+      placeholder: |
+        - Not included:
+        - Deferred:
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: Functional requirements, non-functional requirements, edge cases, and failure behavior.
+      placeholder: |
+        Functional requirements:
+        -
+
+        Non-functional requirements:
+        -
+
+        Edge cases / failure behavior:
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: design_gate
+    attributes:
+      label: Design Gate
+      description: Required for UI/UX changes, new screens, dashboards, flows, visual systems, and major layout changes.
+      placeholder: |
+        - Design required? yes/no
+        - Figma or design artifact link:
+        - If not required, reason:
+        - Screens/flows affected:
+    validations:
+      required: true
+  - type: textarea
+    id: architecture_gate
+    attributes:
+      label: Architecture Gate
+      description: Required for stack, schema, API, AI behavior, security, deployment, cross-module, or data-flow decisions.
+      placeholder: |
+        - ADR / architecture note required? yes/no
+        - ADR / architecture note link:
+        - API/schema/data-flow impact:
+        - Security/privacy impact:
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance Criteria
-      description: List verifiable pass/fail criteria.
+      description: List testable pass/fail criteria.
       placeholder: |
         - [ ] ...
         - [ ] ...
@@ -24,11 +100,46 @@ body:
     id: verification
     attributes:
       label: Verification Plan
-      description: Which commands, screenshots, API calls, or evals will prove this works?
+      description: Commands, screenshots, API calls, evals, CI checks, or runtime evidence required.
+      placeholder: |
+        - [ ] `corepack pnpm lint`
+        - [ ] `corepack pnpm typecheck`
+        - [ ] `corepack pnpm test`
+        - [ ] `corepack pnpm build`
+        - [ ] API / e2e / accessibility / AI eval evidence, if relevant:
     validations:
       required: true
   - type: textarea
     id: risks
     attributes:
-      label: Risks and Ethics Notes
-      description: Include privacy, safety, sourcing, cost, or scope risks.
+      label: Risks, Ethics, And Constraints
+      description: Include privacy, safety, sourcing, cost, accessibility, security, performance, or scope risks.
+      placeholder: |
+        - Risk:
+        - Mitigation:
+        - Approval gates triggered:
+    validations:
+      required: true
+  - type: textarea
+    id: release_maintenance
+    attributes:
+      label: Release / Maintenance Updates
+      description: Docs, changelog, risk log, deployment notes, release notes, or backlog updates required.
+      placeholder: |
+        - Docs:
+        - Changelog:
+        - Risk log:
+        - Release notes / backlog:
+    validations:
+      required: false
+  - type: textarea
+    id: variance
+    attributes:
+      label: Variance Log
+      description: Record any approved change to requirements, design, architecture, security, or scope.
+      placeholder: |
+        - Variance:
+        - Options / tradeoffs:
+        - Approval:
+    validations:
+      required: false

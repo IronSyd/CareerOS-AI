@@ -18,6 +18,14 @@ This project is built to demonstrate production AI engineering discipline:
 - Quality gates: CI, type checks, API tests, UI smoke tests, and AI eval fixtures.
 - Operational design: audit logs, budgets, service auth, Postgres/pgvector, and S3-compatible storage.
 
+## Operating Standard
+
+All non-trivial work in this repo starts with the SDLC readiness gate in
+[AGENTS.md](AGENTS.md) and [docs/sdlc-operating-standard.md](docs/sdlc-operating-standard.md).
+UI/UX work requires an accepted design artifact before implementation, and
+architecture-affecting work requires an ADR or architecture note. Pull requests
+must include acceptance evidence, verification commands/results, and variance
+notes when the accepted plan changed.
 ## Monorepo Layout
 
 ```text
